@@ -20,9 +20,9 @@ Pushing to `main` deploys automatically via GitHub Pages. There is no build or t
 
 Built for a recruiter or manager who gives the site a few seconds. Shared by `index.html`, `resume.html`, and `thesis.html`: white page, dark ink `#14202b`, Public Sans, blue links, one dark primary button. Each page defines its tokens in `:root` inside its own `<style>` block.
 
-- `<mark>` is a yellow highlighter for the few facts a skimming reader should leave with. Use it only on strong, true, specific facts, a handful per page.
-- Homepage and résumé sections are `.row`s: heading on the left, content on the right, stacked on phones. No JavaScript, no animation.
-- Keep homepage job descriptions to one sentence; details belong in the résumé.
+- `<mark>` is a yellow highlighter: once on the homepage (the bottom line), a few strong facts on the résumé.
+- The homepage reveals more as you scroll: bottom line (one screen), three proof numbers, two pieces of work, then experience and details. Résumé sections are `.row`s with the heading on the left. No JavaScript, no animation on either.
+- Keep the homepage under about 200 words, with no paragraphs and no job descriptions; details belong in the résumé.
 - The résumé is `noindex`, and is the only page that mentions looking for roles or relocating. Its print stylesheet fits one letter page; recheck after editing.
 - Thesis diagrams keep their color coding: blue = FORWARD-PF and the robots, teal = MARL, amber = baseline. Its photos open in the "morphing" viewer (`data-gallery` groups).
 - Homepage images are small crops in `images/web/home/`.

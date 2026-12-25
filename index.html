@@ -22,174 +22,164 @@
       --link: #0b5a8f;
       --mark: #ffe08a;
     }
-    body { font: 400 1.0625rem/1.55 'Public Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
-    img { display: block; max-width: 100%; height: auto; }
+    body { font: 400 1.125rem/1.5 'Public Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    img { display: block; width: 100%; height: auto; border-radius: 10px; }
     a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
     a:hover { text-decoration-thickness: 2px; }
     :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-    h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
-    h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
-    /* Highlighter: the few facts a skimming reader should leave with */
-    mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 92%, transparent 92%); color: inherit; padding: 0 0.1em; margin: 0 -0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    h1, h2, .big { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+    .muted { color: var(--muted); }
+    /* Highlighter: used once, on the point of the whole page */
+    mark { background: linear-gradient(transparent 14%, var(--mark) 14%, var(--mark) 94%, transparent 94%); color: inherit; padding: 0 0.08em; margin: 0 -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 8px; background: none; color: var(--ink); font: 600 1rem 'Public Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; }
     .btn:hover { background: #eef2f5; }
     .btn.primary { background: var(--ink); color: #fff; }
     .btn.primary:hover { background: #2a3b4a; }
-    /* Every section: heading on the left, content on the right */
-    .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 48px; padding: 48px 0; border-top: 1px solid var(--line); }
-    .muted { color: var(--muted); }
-    .job + .job { margin-top: 26px; }
-    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
-    .when { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
-    ul.plain { list-style: none; }
-    ul.plain li + li { margin-top: 14px; }
 
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
-    .role { margin-top: 14px; font-size: 1.375rem; font-weight: 600; line-height: 1.35; }
-    .pitch { margin: 20px 0 30px; font-size: 1.1875rem; max-width: 34em; }
-    .hero figure img { width: 100%; border-radius: 10px; }
-    figcaption { margin-top: 10px; font-size: 0.9375rem; color: var(--muted); }
-    .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-    .project img { border-radius: 10px; }
-    .project h3 { font-size: 1.25rem; }
-    .project p { margin-top: 10px; }
-    dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 10px 24px; }
-    dt { font-weight: 600; }
-    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-    .strip img { width: 100%; border-radius: 8px; }
-    .end { padding: 48px 0 64px; border-top: 1px solid var(--line); }
-    .end .actions { margin-top: 18px; }
+    /* 1. The bottom line, filling the first screen */
+    .bluf { min-height: 92svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); }
+    .bluf p { margin: 24px 0 32px; font-size: 1.25rem; }
+
+    /* 2. Proof */
+    .proof { background: var(--ink); color: #fff; }
+    .proof .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 72px; padding-bottom: 72px; }
+    .big { display: block; font-size: clamp(3.25rem, 8vw, 6rem); color: var(--mark); }
+    .proof p { font-size: 1.1875rem; line-height: 1.35; }
+    .proof .big { margin-bottom: 8px; }
+
+    /* 3. The work */
+    .work { padding-top: 104px; padding-bottom: 40px; }
+    .item { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 80px; }
+    .item p { margin: 14px 0; font-size: 1.1875rem; }
+
+    /* 4. The details */
+    .more { border-top: 1px solid var(--line); padding-top: 72px; padding-bottom: 72px; }
+    .jobs { list-style: none; margin-top: 24px; }
+    .jobs li { display: grid; grid-template-columns: 1.1fr 1.4fr 7em; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .jobs span:last-child { text-align: right; }
+    .jobs li:first-child { border-top: 0; }
+    .jobs b { font-weight: 600; }
+    .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; font-size: 1rem; }
+    .cols ul { list-style: none; margin-top: 10px; }
+    .cols li + li { margin-top: 8px; }
+    h3 { font-size: 1.125rem; font-weight: 800; }
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 64px 0; }
 
     @media (max-width: 760px) {
-      .wrap { padding: 0 20px; }
-      .row { grid-template-columns: minmax(0, 1fr); padding: 36px 0; }
-      .job-head { flex-direction: column; }
-      .actions { gap: 10px; }
+      .wrap { padding-left: 20px; padding-right: 20px; }
       .btn { padding: 0 16px; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 36px; padding-bottom: 40px; }
-      .role { font-size: 1.1875rem; }
-      .pitch { font-size: 1.0625rem; margin: 14px 0 22px; }
-      .project { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-      dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-      dd + dt { margin-top: 12px; }
-      .strip { grid-template-columns: repeat(2, 1fr); }
+      .actions { gap: 10px; }
+      .bluf { grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: center; padding-top: 32px; padding-bottom: 32px; }
+      .bluf p { margin: 18px 0 24px; font-size: 1.125rem; }
+      .proof .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 48px; padding-bottom: 48px; }
+      .proof .big { margin-bottom: 2px; }
+      .work { padding-top: 56px; padding-bottom: 8px; }
+      .item { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 52px; }
+      .more { padding-top: 48px; padding-bottom: 48px; }
+      .jobs li { grid-template-columns: 1fr auto; gap: 0 16px; }
+      .jobs span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+      .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; }
+      .strip { grid-template-columns: repeat(2, 1fr); margin: 44px 0; }
     }
   </style>
 </head>
 <body>
-  <header class="hero wrap">
+  <header class="bluf wrap">
     <div>
-      <h1>Ori Miller</h1>
-      <p class="role">Robotics engineer at Sandia&nbsp;National&nbsp;Laboratories</p>
-      <p class="pitch">I build robots that <mark>learn, see, and work alongside people</mark>. I have an M.S. in robotics, <mark>5+ years of robotics R&amp;D</mark>, and <mark>four publications</mark>.</p>
+      <h1>Ori Miller builds <mark>robots that work with people.</mark></h1>
+      <p>Robotics engineer at Sandia&nbsp;National&nbsp;Laboratories.</p>
       <div class="actions">
         <a class="btn primary" href="resume.html">View résumé</a>
         <a class="btn" href="https://linkedin.com/in/ori-miller-du">LinkedIn</a>
         <a class="btn" href="https://github.com/OriMiller">GitHub</a>
       </div>
     </div>
-    <figure>
-      <img src="images/web/home/warthog.jpg" width="1100" height="880" alt="Ori Miller holding a controller beside a four-wheeled Warthog robot with Sandia National Laboratories markings" fetchpriority="high">
-      <figcaption>Field testing a Warthog ground robot for Sandia</figcaption>
-    </figure>
+    <img src="images/web/home/warthog.jpg" width="1100" height="880" alt="Ori Miller holding a controller beside a four-wheeled Warthog robot with Sandia National Laboratories markings" fetchpriority="high">
   </header>
 
-  <main class="wrap">
-    <section class="row">
-      <h2>Experience</h2>
-      <div>
-        <div class="job">
-          <div class="job-head"><h3>Autonomy &amp; Counter-Autonomy Researcher</h3><span class="when">2024 – now</span></div>
-          <p class="muted">Sandia National Laboratories</p>
-          <p>I lead autonomous testing with Boston Dynamics Spot to evaluate physical security sensors, red-team security systems with robots, and research defenses against hostile ones.</p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Research Assistant, undergraduate then graduate</h3><span class="when">2021 – 2024</span></div>
-          <p class="muted">University of Denver, ARISE Lab</p>
-          <p>Built person-following robots, ran studies with human participants, and demonstrated <mark>GPS-denied navigation in underground mines</mark>.</p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Journeyman Fellow</h3><span class="when">2022 – 2023</span></div>
-          <p class="muted">U.S. Army Research Laboratory</p>
-          <p>Developed a ground robot and drone team that follows a person, and presented it at ICRA 2023 in London.</p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Software Engineer Intern</h3><span class="when">2021</span></div>
-          <p class="muted">Trimble</p>
-          <p>Led development of an AWS notification service handling <mark>250,000 messages a day</mark>.</p>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Software Development Intern</h3><span class="when">2019</span></div>
-          <p class="muted">Centene</p>
-          <p>Split monolithic code into Go microservices.</p>
-        </div>
+  <main>
+    <section class="proof" aria-label="At a glance">
+      <div class="wrap">
+        <p><span class="big">5+</span> years of robotics R&amp;D</p>
+        <p><span class="big">5</span> robot platforms</p>
+        <p><span class="big">4</span> publications</p>
       </div>
     </section>
 
-    <section class="row">
-      <h2>Featured project</h2>
-      <div class="project">
+    <section class="work wrap" aria-label="Selected work">
+      <div class="item">
         <img src="images/web/home/follow-demo.jpg" width="1070" height="656" loading="lazy" alt="Lab test with a walking person circled in yellow, a small drone in blue, and a ground robot in red">
         <div>
-          <h3>A drone and a ground robot that follow a person together</h3>
-          <p>The drone keeps the person in sight while the slower ground robot takes the shortest way to them. In simulation my algorithm <mark>finished 9 of 9 test paths</mark>. A reinforcement learning policy finished 7, and a single robot finished 3. I then ran it on real robots in the lab.</p>
-          <p><a href="thesis.html">See how it works</a></p>
+          <h2>A drone and a ground robot, following one person</h2>
+          <p>My algorithm finished 9 of 9 simulated paths. Reinforcement learning finished 7.</p>
+          <a href="thesis.html">See how it works</a>
+        </div>
+      </div>
+      <div class="item">
+        <img src="images/web/home/hri-study.jpg" width="1000" height="750" loading="lazy" alt="Study participant in an augmented-reality headset directing a Jackal ground robot">
+        <div>
+          <h2>Directing robots through AR</h2>
+          <p>I ran studies with people using headsets to work with robots.</p>
+          <a href="papers/Augmented_Reality_Visualization_of_Auton.pdf">Read a related paper</a>
         </div>
       </div>
     </section>
 
-    <section class="row">
-      <h2>Skills</h2>
-      <dl>
-        <dt>Learning</dt><dd>Multi-agent reinforcement learning, sim-to-real transfer</dd>
-        <dt>Perception</dt><dd>Person detection and tracking, LiDAR–camera fusion, EKF</dd>
-        <dt>Navigation</dt><dd>SLAM, path planning, motion prediction</dd>
-        <dt>Software</dt><dd>Python, ROS, Unity, Go, AWS, Terraform</dd>
-        <dt>Robots</dt><dd>Boston Dynamics Spot, Clearpath Jackal and Warthog, TurtleBot, Crazyflie</dd>
-      </dl>
-    </section>
-
-    <section class="row">
-      <h2>Education</h2>
-      <div>
-        <div class="job"><div class="job-head"><h3>M.S. Computer Science (Robotics)</h3><span class="when">2022 – 2024</span></div><p class="muted">University of Denver</p></div>
-        <div class="job"><div class="job-head"><h3>B.S. Computer Science</h3><span class="when">2018 – 2022</span></div><p class="muted">University of Denver, minors in Mathematics and Entrepreneurship Management</p></div>
-      </div>
-    </section>
-
-    <section class="row">
-      <h2>Publications</h2>
-      <ul class="plain">
-          <li><a href="papers/Heterogeneous_Multi-Robot_Person-Following_in_Constrained_Environments.pdf">Heterogeneous Multi-Robot Person-Following in Constrained Environments</a><br><span class="muted">IEEE SSRR 2024, first author</span></li>
-          <li><a href="papers/Augmented_Reality_Visualization_of_Auton.pdf">Augmented Reality Visualization of Autonomous Mobile Robot Change Detection in Uninstrumented Environments</a><br><span class="muted">ACM Transactions on Human-Robot Interaction 2023, co-author</span></li>
-          <li><a href="papers/Ori_ICRA_Workshop_Multi_Robot_2023.pdf">Teaming Heterogeneous Ground and Micro-Aerial Robots for Following of Non-Cooperative Agents</a><br><span class="muted">ICRA 2023 workshop, first author</span></li>
-          <li><a href="papers/Ori_ICRA_Workshop_HRT_2023.pdf">Autonomous Agent-aware Navigation in Underground Mine Environments</a><br><span class="muted">ICRA 2023 workshop, first author</span></li>
+    <section class="more wrap">
+      <h2>Experience</h2>
+      <ul class="jobs">
+        <li><b>Sandia National Laboratories</b><span class="muted">Autonomy &amp; Counter-Autonomy Researcher</span><span class="muted">2024 – now</span></li>
+        <li><b>University of Denver</b><span class="muted">Robotics Research Assistant</span><span class="muted">2021 – 2024</span></li>
+        <li><b>Army Research Laboratory</b><span class="muted">Journeyman Fellow</span><span class="muted">2022 – 2023</span></li>
+        <li><b>Trimble</b><span class="muted">Software Engineer Intern</span><span class="muted">2021</span></li>
+        <li><b>Centene</b><span class="muted">Software Development Intern</span><span class="muted">2019</span></li>
       </ul>
-    </section>
 
-    <section class="row">
-      <h2>Outside work</h2>
-      <div>
-        <p>Climbing, skiing, fly fishing, biking, running, ultimate frisbee, and photography.</p>
-        <div class="strip">
-          <img src="images/web/home/hobby-climbing.jpg" width="480" height="480" loading="lazy" alt="Ori belaying below a rock face">
-          <img src="images/web/home/telluride-chute.jpg" width="480" height="480" loading="lazy" alt="Two skiers at the bottom of a snow chute in Telluride">
-          <img src="images/web/home/hobby-flyfishing.jpg" width="480" height="480" loading="lazy" alt="Fly fishing on the Merced River below El Capitan">
-          <img src="images/web/home/elbert-summit.jpg" width="480" height="480" loading="lazy" alt="View from the summit of Mount Elbert, Colorado">
+      <div class="cols">
+        <div>
+          <h3>Skills</h3>
+          <ul>
+            <li>Reinforcement learning</li>
+            <li>Perception and sensor fusion</li>
+            <li>SLAM and navigation</li>
+            <li>Python, ROS, Unity, Go, AWS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>M.S. Computer Science (Robotics)</li>
+            <li>B.S. Computer Science</li>
+            <li class="muted">University of Denver</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Publications</h3>
+          <ul>
+            <li><a href="papers/Heterogeneous_Multi-Robot_Person-Following_in_Constrained_Environments.pdf">Multi-robot person-following</a>, SSRR 2024</li>
+            <li><a href="papers/Augmented_Reality_Visualization_of_Auton.pdf">AR for robot change detection</a>, THRI 2023</li>
+            <li><a href="papers/Ori_ICRA_Workshop_Multi_Robot_2023.pdf">Ground and aerial robot teams</a>, ICRA workshop 2023</li>
+            <li><a href="papers/Ori_ICRA_Workshop_HRT_2023.pdf">Navigation in underground mines</a>, ICRA workshop 2023</li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <footer class="end">
-      <h2>Want to talk robots?</h2>
+      <div class="strip">
+        <img src="images/web/home/hobby-climbing.jpg" width="480" height="480" loading="lazy" alt="Ori belaying below a rock face">
+        <img src="images/web/home/telluride-chute.jpg" width="480" height="480" loading="lazy" alt="Two skiers at the bottom of a snow chute in Telluride">
+        <img src="images/web/home/hobby-flyfishing.jpg" width="480" height="480" loading="lazy" alt="Fly fishing on the Merced River below El Capitan">
+        <img src="images/web/home/elbert-summit.jpg" width="480" height="480" loading="lazy" alt="View from the summit of Mount Elbert, Colorado">
+      </div>
+
       <div class="actions">
         <a class="btn primary" href="https://linkedin.com/in/ori-miller-du">Message me on LinkedIn</a>
         <a class="btn" href="resume.html">View résumé</a>
       </div>
-    </footer>
+    </section>
   </main>
 </body>
 </html>
